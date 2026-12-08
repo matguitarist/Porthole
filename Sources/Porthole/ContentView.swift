@@ -1,3 +1,4 @@
+import AppShellUpdates
 import AppTestKit
 import LogKitUI
 import PortholeKit

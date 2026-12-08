@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import Foundation
 import LogKitUI
 import PortholeKit
@@ -452,8 +453,8 @@ final class AppModel {
 
     /// Sparkle's daily check, for Settings > Updates.
     var checksForUpdates: Bool {
-        get { access(keyPath: \.checksForUpdates); return Updater.shared.automaticallyChecks }
-        set { withMutation(keyPath: \.checksForUpdates) { Updater.shared.automaticallyChecks = newValue } }
+        get { access(keyPath: \.checksForUpdates); return AppUpdater.shared.automaticallyChecks }
+        set { withMutation(keyPath: \.checksForUpdates) { AppUpdater.shared.automaticallyChecks = newValue } }
     }
 
     /// Reads the last day's warnings and errors of every container.

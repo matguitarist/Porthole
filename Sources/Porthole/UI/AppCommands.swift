@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import SwiftUI
 
 // The menus every app of mine shares, so they read and work the same everywhere:

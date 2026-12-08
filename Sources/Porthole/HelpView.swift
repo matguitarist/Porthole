@@ -1,3 +1,4 @@
+import AppShellUpdates
 import SwiftUI
 
 /// Help › Porthole Help (⌘?): how each part of Porthole works, one topic at a time.

@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import AppTestKit
 import PortholeKit
 import SwiftUI
@@ -98,7 +99,7 @@ struct PortholeApp: App {
                 .disabled(model.webUI() == nil)
             }
             StandardCommands(app: "Porthole", repository: "matguitarist/Porthole",
-                             updates: AppUpdates(isAvailable: Updater.shared.isAvailable) { Updater.shared.checkForUpdates() },
+                             updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
                              help: .window("help"))
         }
 
@@ -126,7 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         NSApp.setActivationPolicy(.regular)
         NSApp.activate()
         if !Store.isOverridden { UNUserNotificationCenter.current().delegate = self }
-        _ = Updater.shared
+        _ = AppUpdater.shared
         _ = AppLanguage.atLaunch
     }
 

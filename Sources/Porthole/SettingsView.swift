@@ -1,3 +1,4 @@
+import AppShellUpdates
 import PortholeKit
 import ServiceManagement
 import SwiftUI
@@ -277,17 +278,17 @@ struct UpdateSettingsForm: View {
                 Text("Check for updates automatically")
                 Text(note)
             }
-            .disabled(!Updater.shared.isAvailable)
+            .disabled(!AppUpdater.shared.isAvailable)
             LabeledContent("Version \(Links.version)") {
-                Button("Check Now") { Updater.shared.checkForUpdates() }
-                    .disabled(!Updater.shared.isAvailable)
+                Button("Check Now") { AppUpdater.shared.checkForUpdates() }
+                    .disabled(!AppUpdater.shared.isAvailable)
             }
         }
     }
 
     private var note: String {
-        guard Updater.shared.isAvailable else { return String(localized: "Updates are off in this build.") }
-        guard let last = Updater.shared.lastCheck else { return String(localized: "Looks once a day for a new version on GitHub.") }
+        guard AppUpdater.shared.isAvailable else { return String(localized: "Updates are off in this build.") }
+        guard let last = AppUpdater.shared.lastCheck else { return String(localized: "Looks once a day for a new version on GitHub.") }
         return String(localized: "Looks once a day for a new version on GitHub. Last checked \(last.formatted(.relative(presentation: .named))).")
     }
 }

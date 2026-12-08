@@ -5,7 +5,8 @@ let package = Package(
     name: "Porthole",
     platforms: [.macOS(.v26)],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        // Sparkle updates, the language picker and window behavior, shared by my Mac apps. Brings Sparkle.
+        .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.1.0"),
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.6.0"),
         .package(url: "https://github.com/matguitarist/ProcessKit", from: "0.2.1"),
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.2.0"),
@@ -16,7 +17,7 @@ let package = Package(
         .target(name: "PortholeKit", dependencies: [.product(name: "LogKit", package: "LogKit"), .product(name: "ProcessKit", package: "ProcessKit")]),
         .executableTarget(
             name: "Porthole",
-            dependencies: ["PortholeKit", .product(name: "LogKitUI", package: "LogKit"), .product(name: "Sparkle", package: "Sparkle"),
+            dependencies: ["PortholeKit", .product(name: "LogKitUI", package: "LogKit"), .product(name: "AppShellUpdates", package: "AppShellKit"),
                            .product(name: "FileKit", package: "FileKit"), .product(name: "AppTestKit", package: "AppTestKit")],
             // App code runs on the main thread unless you say otherwise.
             swiftSettings: [.defaultIsolation(MainActor.self)],
