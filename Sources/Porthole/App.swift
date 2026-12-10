@@ -154,11 +154,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         }
     }
 
-    /// The self-test's result becomes the exit code, after a normal quit.
+    /// Log, event and stats streams run through the shared SSH connection: closing it ends them.
+    /// (AppTestKit sets the self-test's exit code by itself.)
     func applicationWillTerminate(_ notification: Notification) {
-        // Log, event and stats streams run through the shared SSH connection: closing it ends them.
         (AppModel.current?.client as? SSHDocker)?.disconnectNow()
-        SelfTest.exitIfRequested()
     }
 }
 

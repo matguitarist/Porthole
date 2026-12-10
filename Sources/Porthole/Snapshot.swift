@@ -16,7 +16,7 @@ enum Snapshot {
 
     static func runIfRequested(model: AppModel, openSettings: OpenSettingsAction) {
         // Snapshots never run against the real server.
-        guard let run = SnapshotRun.requested(layout: { GridProbes.shared.write(to: $0.path, window: $1) }) else { return }
+        guard let run = SnapshotRun.requested(layoutData: { GridProbes.shared.layoutData(window: $0) }) else { return }
         Task {
             await run.start()
             run.settle = .seconds(1.2)
