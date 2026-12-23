@@ -1,13 +1,13 @@
 {
-  "originHash" : "5cf95351ba48ef85abd683f9bdbaa0ec0bd8a495124bc51e845b1d90e41cd827",
+  "originHash" : "d15d0b936bd5165802829a85bc64cd72905956d5f249c05d022784ca58877ba1",
   "pins" : [
     {
       "identity" : "appshellkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/AppShellKit",
       "state" : {
-        "revision" : "1b4dcd1cb148b47db57a4cf4171b7f2e3d5afe90",
-        "version" : "0.4.1"
+        "revision" : "378bce8ffdd55f0e9904ea7cc55daf43661496e4",
+        "version" : "0.5.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/AppTestKit",
       "state" : {
-        "revision" : "eab635b3aac76ff594bcbc032ecdbe67aeb08093",
-        "version" : "0.3.1"
+        "revision" : "cf1ec74f35965b3a879d250bb02444ba0f59e5e0",
+        "version" : "0.4.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/FileKit",
       "state" : {
-        "revision" : "1085d826fc60587c87300dc3314ac154e54643b8",
-        "version" : "0.4.0"
+        "revision" : "9c034cdbf9bc2fffcef5ebd69a38a4c1d1f3e54b",
+        "version" : "0.5.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/LogKit",
       "state" : {
-        "revision" : "f4128898bb08cec6ad2e102c141073a4f17b61c1",
-        "version" : "0.7.0"
+        "revision" : "18ab42d8fae7cb6fbb9adff17f3d1f2862894fa0",
+        "version" : "0.8.0"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/ProcessKit",
       "state" : {
-        "revision" : "2b02ec8881bfa9e9c2adda29c9d6131e970cb16d",
-        "version" : "0.3.0"
+        "revision" : "5e7b56d8e899a3b6b9133a3e38144d52eac27f44",
+        "version" : "0.5.0"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparkle-project/Sparkle",
       "state" : {
-        "revision" : "ab7d71291238df6e0492143b120c9b696a35f603",
-        "version" : "2.10.1"
+        "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
+        "version" : "2.11.0"
       }
     }
   ],
