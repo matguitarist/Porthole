@@ -239,7 +239,16 @@ find "$app/Contents" -type d \( -name '*.app' -o -name '*.xpc' -o -name '*.frame
   | awk -F/ '{ print NF "\t" $0 }' | sort -rn | cut -f2- \
   | while IFS= read -r bundle; do
       # A resource bundle with no code (SwiftPM makes these) has nothing to sign.
-      if [[ $bundle != *.bundle || -d $bundle/Contents/MacOS ]]; then
+      if [[ $bundle == *.appex ]]; then
+        # App extensions keep their entitlements (e.g. App Sandbox), minus get-task-allow which notarization refuses.
+        ext_ent="$work/ext-entitlements.plist"
+        if codesign -d --entitlements - --xml "$bundle" >"$ext_ent" 2>/dev/null && [[ -s $ext_ent ]]; then
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.security.get-task-allow" "$ext_ent" >/dev/null 2>&1 || true
+          sign --entitlements "$ext_ent" "$bundle"
+        else
+          sign "$bundle"
+        fi
+      elif [[ $bundle != *.bundle || -d $bundle/Contents/MacOS ]]; then
         sign --preserve-metadata=entitlements "$bundle"
       fi
     done
@@ -278,9 +287,20 @@ notarize() {   # notarize <file>: waits for Apple, prints Apple's log when it sa
   fi
 }
 
+# Apple's ticket can take a few minutes to be served after "Accepted":
+# staple again every 30 seconds, for up to 10 minutes.
+staple() {   # staple <file>
+  local try
+  for try in {1..20}; do
+    xcrun stapler staple "$1" >>"$log" 2>&1 && return 0
+    (( try < 20 )) && sleep 30
+  done
+  die "stapler couldn't get Apple's ticket for $1 (see $log)"
+}
+
 step "notarize (Apple usually answers within a few minutes)"
 notarize "$dmg"
-quiet xcrun stapler staple "$dmg"
+staple "$dmg"
 # The disk image's ticket covers the app inside it: same signature, so the copy
 # Sparkle ships can be stapled without a second submission.
 if ! quiet xcrun stapler staple "$app"; then
@@ -288,7 +308,7 @@ if ! quiet xcrun stapler staple "$app"; then
   ditto -c -k --norsrc --noextattr --keepParent "$app" "$work/notarize.zip"
   notarize "$work/notarize.zip"
   rm -f "$work/notarize.zip"
-  quiet xcrun stapler staple "$app"
+  staple "$app"
 fi
 quiet xcrun stapler validate "$app"
 quiet spctl --assess --type execute --verbose "$app"
