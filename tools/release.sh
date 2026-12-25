@@ -360,7 +360,8 @@ step "publish $tag"
 mkdir -p release-notes
 cp "$notes" "$notes_file"
 git add -- "${version_files[@]}" "$notes_file"
-quiet git commit -m "Release $version"
+# A first release can have its version and notes committed already: then there's nothing to commit.
+if ! git diff --cached --quiet; then quiet git commit -m "Release $version"; fi
 committed=1
 quiet git tag -a "$tag" -m "$TITLE $version"
 quiet git push origin HEAD "$tag"
