@@ -383,7 +383,8 @@ seen=0
 if [[ -n $feed_url ]]; then
   # raw.githubusercontent.com caches for a few minutes.
   for _ in 1 2 3 4 5 6 7 8 9 10; do
-    if curl -fsL "$feed_url" 2>/dev/null | grep -q "<sparkle:shortVersionString>$version<"; then seen=1; break; fi
+    # Not grep -q: it stops reading at the match, curl fails on the closed pipe, and pipefail calls it a miss.
+    if curl -fsL "$feed_url" 2>/dev/null | grep "<sparkle:shortVersionString>$version<" >/dev/null; then seen=1; break; fi
     sleep 30
   done
 fi
